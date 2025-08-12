@@ -33,6 +33,22 @@ Run:
   python vatsim_text_atc_full.py
 
 """
+import os
+from flask import Flask
+from threading import Thread
+
+# Simple keep-alive web server
+app = Flask('')
+
+@app.route('/')
+def home():
+    return "VATSIM ATC Bot is running!"
+
+def run():
+    app.run(host='0.0.0.0', port=int(os.environ.get("PORT", 8080)))
+
+# Start the web server in a separate thread
+Thread(target=run).start()
 
 import discord
 from discord.ext import commands, tasks
